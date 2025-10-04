@@ -2,8 +2,9 @@ import 'package:bookify_app_flutter/view/Home_Screen/home_explore_screen.dart';
 import 'package:bookify_app_flutter/view/SplashScreen/splash_screen.dart';
 import 'package:bookify_app_flutter/view/collection_screen.dart';
 import 'package:bookify_app_flutter/view/login_screen.dart';
+import 'package:bookify_app_flutter/view_model/auth_view_model.dart';
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
 void main() {
   runApp(const MyApp());
 }
@@ -14,7 +15,10 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MultiProvider(providers: [
+      ChangeNotifierProvider(create: (_)=> Auth_ViewModel()),
+    ],
+    child: MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
         // This is the theme of your application.
@@ -42,7 +46,11 @@ class MyApp extends StatelessWidget {
         'Login_Screen' :  (context) => LoginScreen(),
 
       },
+    ),
     );
+
+
+
   }
 }
 

@@ -1,8 +1,10 @@
 
 
+import 'package:bookify_app_flutter/repository/auth_repo.dart';
 import 'package:bookify_app_flutter/resorcesess/Component/rounded_buttom.dart';
+import 'package:bookify_app_flutter/view_model/auth_view_model.dart';
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
 import '../utils/utils.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -14,6 +16,8 @@ class LoginScreen extends StatelessWidget {
    FocusNode emailfocusNode=FocusNode();
    FocusNode passfocusNode=FocusNode();
    ValueNotifier<bool> Obsecurepassword= ValueNotifier<bool>(true);
+
+
 
 @override
    void dispose(){
@@ -27,6 +31,8 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final auth_viewmodel= Provider.of<Auth_ViewModel>(context);
+
     return Scaffold(
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -64,7 +70,7 @@ class LoginScreen extends StatelessWidget {
 
 
      SizedBox(height: 30,),
-          
+
           RoundedButtom(title: "Login", onpress: (){
             if(_emailController.text.isEmpty){
               Utils.flashbarmessage("Please enter your email.", context);
@@ -75,7 +81,11 @@ class LoginScreen extends StatelessWidget {
             else if(_passwordController.text.isEmpty){
               Utils.flashbarmessage("Please enter the password.", context);}
             else{
-              print("API hittt");
+              Map data= {
+                 'email': _emailController.text.toString(),
+                'password': _passwordController.text.toString(),
+              };
+                auth_viewmodel.loginApi(data,context);
             }
 
 
