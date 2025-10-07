@@ -11,13 +11,14 @@ BaseApiServices _apiServices = NetworkApiServices();
 Future<dynamic> loginApi(dynamic data)async{
 
   try{
-     dynamic respnse =_apiServices.getpostApiResponse(APPUrl.loginUrl, data);
+     dynamic respnse = await  _apiServices.getpostApiResponse(APPUrl.loginUrl, data);
+     print("data recived for APi");
      return respnse;
   }catch(e){
     throw e;
   }}
 
-  Future<dynamic> RegisterApi(dynamic data)async{
+  Future<dynamic> registerApi(dynamic data)async{
 
     try{
       dynamic respnse =_apiServices.getpostApiResponse(APPUrl.registrationUrl, data);

@@ -7,8 +7,6 @@ import 'package:bookify_app_flutter/data/app_exceptions.dart';
 import 'package:bookify_app_flutter/data/network/BaseApiServices.dart';
 
 class NetworkApiServices extends BaseApiServices{
-
-
   @override
   Future getGetApiResponse(String url)async {
     dynamic jsonresponse;
@@ -39,16 +37,18 @@ class NetworkApiServices extends BaseApiServices{
   }
 
   @override
-  Future getpostApiResponse(String url, dynamic data) async{
+  Future<dynamic> getpostApiResponse(String url, dynamic data) async{
     dynamic jsonresponse;
     try
     {
      http.Response response =await http.post(Uri.parse(url),
      body: data).timeout(Duration(seconds: 10));
       jsonresponse= returnjsonResponse(response);
+      print('data ready for APi');
     }on SocketException {
       throw Data_Fetch_Exception('No Internet');
     }
+    print(jsonresponse.toString());
     return jsonresponse;
   }
 

@@ -3,6 +3,7 @@
 import 'package:bookify_app_flutter/repository/auth_repo.dart';
 import 'package:bookify_app_flutter/resorcesess/Component/rounded_buttom.dart';
 import 'package:bookify_app_flutter/view_model/auth_view_model.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../utils/utils.dart';
@@ -89,7 +90,19 @@ class LoginScreen extends StatelessWidget {
             }
 
 
-          })
+          }),
+          SizedBox(height: 10,),
+
+         RichText(text: TextSpan(
+             children:<TextSpan> [
+            TextSpan(text: "Create a new account : "),
+               TextSpan(
+                   recognizer: TapGestureRecognizer()
+                     ..onTap =(){
+                     Navigator.pushNamed(context, 'SignUp_Screen');
+               }, text: "Sign Up",style: TextStyle(color: Colors.blue)),
+         ])),
+
 
 
 

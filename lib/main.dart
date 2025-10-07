@@ -1,8 +1,10 @@
 import 'package:bookify_app_flutter/view/Home_Screen/home_explore_screen.dart';
+import 'package:bookify_app_flutter/view/Sign_Up_Screen.dart';
 import 'package:bookify_app_flutter/view/SplashScreen/splash_screen.dart';
 import 'package:bookify_app_flutter/view/collection_screen.dart';
 import 'package:bookify_app_flutter/view/login_screen.dart';
 import 'package:bookify_app_flutter/view_model/auth_view_model.dart';
+import 'package:bookify_app_flutter/view_model/user_viewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 void main() {
@@ -17,6 +19,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(providers: [
       ChangeNotifierProvider(create: (_)=> Auth_ViewModel()),
+      ChangeNotifierProvider(create: (_)=>UserViewModel() ),
     ],
     child: MaterialApp(
       title: 'Flutter Demo',
@@ -38,12 +41,13 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      initialRoute: 'Login_Screen',
+      initialRoute: 'HomeAndExplore_Screen',
       routes: {
         'Splash_Screen' : (context) => SplashScreen(),
         'HomeAndExplore_Screen' : (context) => HomeExploreScreen(),
         'Collection_Screen'  :(context)=> CollectionScreen(),
         'Login_Screen' :  (context) => LoginScreen(),
+        'SignUp_Screen' : (context) => SignUpScreen(),
 
       },
     ),

@@ -9,8 +9,8 @@ class ApiResponse<t>{
    ApiResponse([this.data,this.status,this.message]);
 
    ApiResponse.loading() : status =Status.Loading;
-   ApiResponse.Error() : status=Status.Error;
-   ApiResponse.Success() : status=Status.Successful;
+   ApiResponse.Error(this.message) : status=Status.Error;
+   ApiResponse.Success(this.data) : status=Status.Successful;
 
 
    String toString(){

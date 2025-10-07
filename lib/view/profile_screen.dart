@@ -1,7 +1,9 @@
+import 'package:bookify_app_flutter/view_model/user_viewModel.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:toggle_switch/toggle_switch.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:provider/provider.dart';
 class ProfileScreen extends StatefulWidget {
    ProfileScreen({super.key});
 
@@ -14,6 +16,8 @@ final  TextEditingController _usernameController= TextEditingController();
 class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
+    final userpref =Provider.of<UserViewModel>(context);
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -116,7 +120,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ,
           ),
         ),
+        SizedBox(height: 30,),
 
+        InkWell(
+          onTap: (){
+             userpref.reomveuser().then((value){
+            Navigator.pushNamed(context, 'Login_Screen');});
+          },
+          child: Container(width: 150,
+            height: 300,
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(45),
+              color: Colors.black,
+
+            )
+
+            ,
+          ),
+        ),
 
 
       ],
