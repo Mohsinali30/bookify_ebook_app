@@ -6,6 +6,20 @@ import 'package:another_flushbar/flushbar_helper.dart';
 import 'package:another_flushbar/flushbar_route.dart';
 class Utils{
 
+
+
+  static  double avgrating(List<int> rating){
+   var avgRat=0;
+
+    for (int i=0; i<rating.length;i++){
+      avgRat = avgRat+rating[i];
+    }
+   return double.parse((avgRat/rating.length).toStringAsFixed(1));
+
+  }
+
+
+
  static toastMessage(String message){
     Fluttertoast.showToast(msg: message);
   }

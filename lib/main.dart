@@ -4,6 +4,7 @@ import 'package:bookify_app_flutter/view/SplashScreen/splash_screen.dart';
 import 'package:bookify_app_flutter/view/collection_screen.dart';
 import 'package:bookify_app_flutter/view/login_screen.dart';
 import 'package:bookify_app_flutter/view_model/auth_view_model.dart';
+import 'package:bookify_app_flutter/view_model/homeview_view_model.dart';
 import 'package:bookify_app_flutter/view_model/user_viewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -20,6 +21,7 @@ class MyApp extends StatelessWidget {
     return MultiProvider(providers: [
       ChangeNotifierProvider(create: (_)=> Auth_ViewModel()),
       ChangeNotifierProvider(create: (_)=>UserViewModel() ),
+
     ],
     child: MaterialApp(
       title: 'Flutter Demo',

@@ -25,6 +25,7 @@ class NetworkApiServices extends BaseApiServices{
     switch(response.statusCode){
       case 200:
       dynamic responsejson= jsonDecode(response.body);
+      print("data returned");
       return responsejson;
       case 400:
         throw BadRequestException(response.body.toString());

@@ -11,7 +11,7 @@ BaseApiServices _apiServices = NetworkApiServices();
 Future<dynamic> loginApi(dynamic data)async{
 
   try{
-     dynamic respnse = await  _apiServices.getpostApiResponse(APPUrl.loginUrl, data);
+     dynamic respnse = _apiServices.getpostApiResponse(APPUrl.loginUrl, data);
      print("data recived for APi");
      return respnse;
   }catch(e){

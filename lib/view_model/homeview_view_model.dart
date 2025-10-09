@@ -1,31 +1,37 @@
-
-
 import 'package:bookify_app_flutter/data/response/api_response.dart';
-import 'package:bookify_app_flutter/models/Books_Model.dart';
+import 'package:bookify_app_flutter/models/MoviesModel.dart';
 import 'package:bookify_app_flutter/repository/Home_repo.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 
-class HomeViewViewModel with ChangeNotifier{
+class HomeViewViewModel with ChangeNotifier {
+  final HomeRespository myrepo = HomeRespository();
 
-  ApiResponse<BooksModel> booklist = ApiResponse.loading();
+  // use non-nullable ApiResponse with initial loading state
+  ApiResponse<MoviesModel> movieslist = ApiResponse.loading();
 
-  setBookslist( ApiResponse<BooksModel>  response){
-    booklist = response;
+  void setMoviesResponse(ApiResponse<MoviesModel> response) {
+    movieslist = response;
     notifyListeners();
   }
 
-  final myrepo = HomeRespository();
-  
-   Future< void> fetchmovieslistAPi()async{
-     setBookslist(ApiResponse.loading());
-     myrepo.FetchMoviesList().then((value){
-       setBookslist(ApiResponse.Success(value));
-     }).onError((error,stackTrace){
-       setBookslist(ApiResponse.Error(error.toString()));
-     });
-     
-   }
+  Future<void> fetchMoviesListApi() async {
+    setMoviesResponse(ApiResponse.loading());
 
-
-
+    try {
+      final MoviesModel value = await myrepo.FetchMoviesList(); // ensure this returns MoviesModel
+      if (value == null) {
+        setMoviesResponse(ApiResponse.Error('Empty response from server'));
+      } else {
+        setMoviesResponse(ApiResponse.Success(value));
+        if (kDebugMode) print("Value received: ${value.toString()}");
+      }
+    } catch (e, st) {
+      // Log full error & stacktrace for debugging
+      if (kDebugMode) {
+        print('fetchMoviesListApi Error: $e');
+        print('Stacktrace: $st');
+      }
+      setMoviesResponse(ApiResponse.Error('Failed to load data: ${e.toString()}'));
+    }
+  }
 }
